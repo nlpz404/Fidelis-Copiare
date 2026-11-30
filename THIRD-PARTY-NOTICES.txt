@@ -1,0 +1,8 @@
+This software includes third-party software:
+
+CustomTkinter
+Copyright (c) Tom Schimansky
+Licensed under the MIT License.
+
+The full MIT License text is available at:
+https://opensource.org/licenses/MIT
