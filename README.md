@@ -1,100 +1,52 @@
 # FIDELIS-Copiare
 
-**FIDELIS-Copiare** es una aplicación de escritorio con interfaz gráfica (GUI) desarrollada en Python y CustomTkinter. Está diseñada para realizar copias masivas de archivos y carpetas garantizando la integridad de los datos transferidos mediante la verificación por suma de comprobación (Hash).
+**FIDELIS-Copiare** es una aplicación de escritorio para copiar archivos y carpetas verificando que no haya errores en la transferencia mediante comparación de hash.
 
----
+## Características principales
 
-## 🔬 Características Principales
+* **Verificación de integridad:** Comprueba cada archivo copiado usando **XXHASH**, **SHA-256** o **CRC32**.
+* **Copia multihilo:** Permite elegir entre 1, 2, 4 u 8 hilos en paralelo.
+* **Selección múltiple:** Permite agregar archivos sueltos o varias carpetas a la vez.
+* **Control de conflictos:** Si un archivo ya existe en el destino, permite reemplazarlo, omitirlo o conservar ambos.
+* **Pausa y reanudación:** Guarda el progreso en `session_state.json` para continuar una copia interrumpida y espera automáticamente si se corta una ruta de red.
+* **Reporte CSV:** Al finalizar, guarda un informe detallado (`Reporte_Copia_AAAAMMDD_HHMMSS.csv`) en la carpeta de destino.
 
-* **Verificación de Integridad Multi-algoritmo:** 
-  * **XXHASH:** Algoritmo de alta velocidad (disponible si la librería `xxhash` está instalada).
-  * **SHA-256:** Máxima seguridad y precisión criptográfica.
-  * **CRC32:** Verificación ultrarrápida para grandes volúmenes de datos.
-  * Fallback automático a **MD5** en caso de contingencia.
-* **Procesamiento Multihilo:** Soporte configurable para trabajar con 1, 2, 4 u 8 hilos en paralelo, optimizando la tasa de transferencia en procesadores multinúcleo.
-* **Gestión de Conflictos Pre-vuelo (Preflight):** Detección automática de archivos duplicados antes de iniciar el proceso, permitiendo:
-  * Reemplazar el archivo en destino.
-  * Omitir (*Skip*) el archivo.
-  * Conservar ambos (renombrando automáticamente con sufijo numérico).
-* **Confirmación Previa y Seguridad:** 
-  * Diálogo modal de resumen antes de iniciar el proceso, indicando la lista completa de archivos a copiar, directorio destino, hilos y algoritmo elegido.
-  * Diálogo de confirmación ante la cancelación manual para evitar pérdida accidental de progreso.
-* **Resumen y Reanudación de Sesión:** Persistencia de estado en `session_state.json`. Si el proceso se interrumpe o la app se cierra, se detecta la sesión previa y se permite reanudar desde el último bloque copiado.
-* **Reportes Automáticos en CSV:** Generación de un reporte detallado (`reporte_copia_TIMESTAMP.csv`) en la carpeta de destino con las rutas completas, tamaños, estados y sumas de verificación de origen y destino.
-* **Interfaz Moderna y Oscura:** Desarrollada sobre CustomTkinter con sistema de registros (*logs*) codificados por color y tooltips explicativos en cada control.
+## Requisitos e instalación
 
----
+* **Python 3.10 o superior** (Windows, Linux o macOS).
 
-## 🛠️ Requisitos e Instalación
+1. Cloná o descargá este repositorio.
+2. Instalá las dependencias desde la carpeta del programa:
 
-### Requisitos del sistema
-* Python 3.8 o superior.
-* Sistema Operativo: Windows, macOS o Linux.
-
-### Dependencias requeridas
-Instalá las dependencias necesarias ejecutando:
+```bash
+pip install -r requirements.txt
 
 ```
-pip install customtkinter
-```
 
-### Dependencias opcionales (Recomendado)
+> **Recomendado (opcional):** podés crear un entorno virtual antes de instalar para no mezclar paquetes con el sistema:
+> ```bash
+> python -m venv .venv
+> # Windows: .venv\Scripts\activate
+> # Linux / macOS: source .venv/bin/activate
+> pip install -r requirements.txt
+> 
+> ```
 
-Para habilitar el soporte del algoritmo **XXHASH** (recomendado por su alta velocidad de procesamiento):
 
-```
-pip install xxhash
-```
+## Cómo usarlo
 
----
-
-## 🚀 Uso de la Aplicación
-
-1. **Ejecutar la aplicación:**
-
-```
+1. Ejecutá el programa:
+```bash
 python FIDELIS-Copiare.py
+
 ```
 
 
-2. **Seleccionar Origen:**
-* Hacé clic en **"+ Agregar Archivos"** para seleccionar elementos individuales, o en **"+ Agregar Carpeta"** para incluir un directorio completo (con estructura recursiva).
+2. Hacé clic en **+ Agregar Archivos** o **+ Agregar Carpeta** para elegir qué copiar.
+3. Hacé clic en **Seleccionar Destino** para elegir dónde guardarlo.
+4. Elegí el algoritmo de **Hash** y la cantidad de **Hilos**.
+5. Presioná **Iniciar / Reanudar** y confirmá la operación.
 
+## Licencia y avisos de terceros
 
-3. **Seleccionar Destino:**
-* Hacé clic en **"Seleccionar Destino"** y elegí la carpeta donde se depositarán los archivos.
-
-
-4. **Configurar Parámetros:**
-* Seleccioná el algoritmo de validación de Hash en el menú desplegable.
-* Elegí la cantidad de hilos de ejecución paralela.
-
-
-5. **Iniciar la Copia:**
-* Presioná **"Iniciar / Reanudar"**.
-* Revisá la lista de archivos y parámetros en la ventana de confirmación y hacé clic en **"Iniciar copia"**.
-* Si existen conflictos de nombres en el destino, elegí la acción correspondiente para cada uno o aplicala a todos.
-
-
-6. **Finalización:**
-* Al concluir, la app emitirá un mensaje de confirmación y creará el archivo `.csv` de auditoría directamente en la carpeta destino.
-
-
-
----
-
-## 📁 Archivos Generados por el Sistema
-
-* `session_state.json`: Guarda de forma temporal el estado de cada tarea, permitiendo reanudar transferencias pausadas o interrumpidas.
-* `temp_report.csv`: Registro de progreso temporal durante la ejecución.
-* `reporte_copia_YYYYMMDDHHMMSS.csv`: Informe final firmado que se deposita en la carpeta de destino al completar la transferencia.
-
----
-
-## 💡 Manejo de Errores y Logs
-
-El panel inferior de consola registra el estado de cada operación en tiempo real:
-
-* **Texto normal:** Avance estándar de copias y validaciones OK.
-* **Texto rojo:** Fallos de integridad (mismatch de hash), permisos denegados o lectura de archivos bloqueados.
-* **Texto gris:** Archivos omitidos por el usuario durante la resolución de conflictos.
+Este software se distribuye bajo la licencia **GNU GPLv3**. Consultá `LICENSE.txt` y `THIRD-PARTY-NOTICES.txt` para más detalles.
