@@ -53,7 +53,7 @@ pip install xxhash
 1. **Ejecutar la aplicación:**
 
 ```
-python nombre_del_archivo.py
+python FIDELIS-Copiare.py
 ```
 
 
